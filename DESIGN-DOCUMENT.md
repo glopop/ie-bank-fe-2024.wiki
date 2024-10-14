@@ -2,7 +2,7 @@
 ### **PRODUCT DESCRIPTION**
 1.1 PURPOSE 
 
-The IE Bank Corp's Account Management System is being enhanced to accommodate new business needs and improve the overall quality of the software. This is made to extend the web application with additional features, as well as correct certain technical debts. This would make the system more reliable and scalable. Overall, this upgrade aims to improve the user experience, and can streamline the bank management process.
+The IE Bank Corp's Account Management System is being enhanced to accommodate new business needs and improve the overall quality of the software. This is made to extend the web application with additional features, as well as correct certain technical debts. This would make the system more reliable and scalable. Overall, this upgrade aims to improve the user experience, and can streamline the bank management process. The software, before enhancement, did not take into account the country, did not test enough and all http methods, and did not have safety with regards to the codes and their protection.
 
 1.2 FEATURES AND CAPABILITIES
 
@@ -24,10 +24,16 @@ The IE Bank Corp's Account Management System is being enhanced to accommodate ne
 
 1.4 WHY?
 
-This software development is part of a strategic decision by IE Bank Corp to improve its digital infrastructure. By introducing these features, the bank aims to enhance the customer experience, comply with regulatory requirements through retaining country information and improve the efficiency of the bank's online account management system. The decision to implement GitHub Flow for branching and using Azure for monitoring aligns with safe, and innovative practices and ensures that the bank's IT infrastructure remains scalable and secure over time.
+This software development is part of a strategic decision by IE Bank Corp to improve its digital infrastructure. By introducing these features, the bank aims to enhance the customer experience, comply with regulatory requirements through retaining country information and improve the efficiency of the bank's online account management system. The decision to implement GitHub Flow for branching and using Azure for monitoring aligns with safe, and innovative practices and ensures that the bank's IT infrastructure remains scalable and secure over time. 
 
 
 ## **ASSUMPTION AND CONSTRAINTS**
 ### **ASSUMPTIONS**
+1.1 BASICS
+
+We are in the position to assume the proper functionement, development and accessibility of the software for the bank system. Additionally, we are assuming the people in charge know Github and its workflow strategy, as well as mergings for the UAT deployment. We are assuming IE Bank Corp. will remain stable and accessible, which will help us make it scalable and maintain its usage. We are assuming the existing code does not have errors that will hinder our progress. We should assume there are no dependcy errors, and that libraries are supported. As to the team working on this, we assume they are qualified and available during the project timeline.
+
+It is important to note that we assume the team has enough funds and appropriate subscription to maintain this project.
+
 
 
