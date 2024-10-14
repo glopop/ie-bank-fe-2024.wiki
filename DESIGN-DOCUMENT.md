@@ -230,6 +230,50 @@ Status (e.g., Implemented, Tested, Pending)
 | FR20        | UAT Environment Deployment      | DevOps Team              | UAT environment is deployed                   | Pending     |
 
 
+## **NON FUNCTIONAL REQUIREMENT**
+### **SECURITY**
+
+Set up Azure App Service to require HTTPS and use SSL certificates, blocking any unsecured HTTP connections between the frontend and backend. Configure firewall rules for Azure Database for PostgreSQL to limit access to specific IP addresses, strengthening network security. Integrate Azure Active Directory with Azure Database for PostgreSQL to control user authentication and authorization, allowing only authorized users to access and modify the database. Leverage Azure Environment Variables to securely manage sensitive information like database connection strings, API keys, and credentials used by Azure App Service. Activate Azure App Service’s security features, including Web Application Firewall (WAF) and Azure AD authentication, to safeguard the application from common web vulnerabilities and ensure secure user access.
+
+### **AVAILABILITY AND RELIABILITY**
+Azure Application Insights should be set up to provide continuous monitoring of Azure App Services and Database for PostgreSQL, allowing for early detection of issues in building, deployment, or runtime processes. Configure Azure Monitor alerts to notify the support team of any problems with GitHub Actions, Azure App Services, or Azure Database for PostgreSQL. Azure App Services must be equipped with auto-scaling rules to ensure fast response times and efficient traffic handling during spikes. To improve performance and minimize failures, Azure Database for PostgreSQL should be configured with read replicas. Use Azure App Service deployment slots to implement blue-green deployments, reducing downtime during updates. Regular load testing should be performed using Azure Load Testing service to confirm the system’s ability to handle high traffic volumes, with a focus on the performance of both Azure App Services and Azure Database for PostgreSQL. Finally, Azure Advisor recommendations should be reviewed and applied regularly to optimize the performance and reliability of the infrastructure
+
+### **RECOVERABILITY** 
+Azure App Services and Azure Database for PostgreSQL should be easily accessible and automatically provisioned using Resource Manager templates of the infrastructure repository.
+The backend (Azure App Service) should be capable of being rebuilt in a new App Service Plan if the current one becomes unavailable.
+The frontend (also hosted on Azure App Service) should be able to be redeployed to a new instance if the current one fails.
+The UAT environment's App Services and PostgreSQL database should be able to be reconstructed if the development environment is down.
+The Azure Database for PostgreSQL should have point-in-time restore enabled, allowing for database recovery in case of data corruption or accidental deletion.
+Azure App Service deployment slots should be utilized to enable quick rollbacks if a new deployment causes issues.
+All Azure resources (App Services and PostgreSQL database) must be deployable automatically using GitHub Actions, leveraging Azure CLI or Azure PowerShell commands to ensure quick recovery and minimal manual intervention
+
+### **BUSINESS CONTINUITY** 
+Data redundancy should be implemented by storing a copy of the PostgreSQL database in multiple regional data centers for backup. Redundant systems, including load balancers and failover servers, must be used to reroute traffic during system failures. Regular disaster recovery drills should be conducted to test the recovery plan and ensure personnel readiness. A clear communication plan must inform users of service status, issues, and recovery timelines during disasters. SLAs with defined uptime and recovery objectives should be established to set expectations and maintain user trust.
+
+### **COST** 
+Azure PostgreSQL Flexible Server: Burstable, Standard_B1ms (1 vCore, 2 GiB memory, 640 max IOPS), with an estimated cost of approximately €25-30 per month per environment. To reduce costs, we can consider Azure Reserved Instances for 1-year or 3-year commitments.
+
+Azure App Service Plan for Linux: Basic Service Plan, B1 (1 vCore, 1.75 GiB memory), with an estimated cost of approximately €13-15 per month per environment. Additionally, leveraging Azure Dev/Test pricing for non-production environments can help reduce costs.
+
+Azure Application Insights: Free for the first 5 GB of data ingested per month, with an estimated cost of €0 assuming we stay within the free tier.
+
+To further optimize costs, we can implement auto-scaling for the App Service to avoid over-provisioning during periods of low demand. Utilizing Azure's cost management features to set up cost alerts and budget tools will help monitor and manage any unexpected spending. Reviewing and optimizing data retention for logs and metrics will also minimize storage costs. If we exceed the free tier in Application Insights, we can implement API request batching or adjust polling intervals to reduce API calls. Additionally, exploring pricing differences between Azure regions might yield further savings.
+
+Estimated Total Cost per environment (Production or UAT) is €38-45 per month, bringing the total for both environments to €76-90 per month
+
+### **SYSTEM MAINTENANCE**
+
+1. Regular software updates: Schedule routine updates to apply security patches and performance enhancements, ensuring minimal disruption to user access.
+1. Monitoring system: Set up a system to monitor performance metrics, error logs, and overall system health, allowing for quick identification and resolution of issues.
+1. User support: Offer customer support through a dedicated help desk or ticketing system to promptly handle inquiries and technical issues.
+1. Documentation: Keep system architecture, APIs, and user procedures well-documented and regularly updated to assist both developers and users.
+1. Disaster recovery plan: Implement a disaster recovery and incident response plan that outlines procedures to restore services and safeguard data during outages or failures.
+
+
+
+
+
+
 
 
 
