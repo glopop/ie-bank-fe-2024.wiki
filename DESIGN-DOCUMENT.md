@@ -64,6 +64,9 @@ The IE Bank Website is what allows users to access and interact with the web app
 1.2 INFRASTRUCTURE ARCHITECTURE DESIGN 
 
 
+<img width="1430" alt="Screenshot 2024-10-14 at 23 06 51" src="https://github.com/user-attachments/assets/4df7b890-6238-4117-9d9c-f59a9f65addd">
+
+
 1.3 ENVIRONMENT DESIGN
 
 The app will be deployed to both development and UAT (user acceptance testing). The application is deployed to the development environment if the code is pushed on any branch, where we build the project first, and then run tests to ensure that the code is working. The project is deployed to the UAT environment when a pull request is made to merge into main, where we also build the project and run tests to ensure that the code is working. The UAT is used for end-user testing to ensure that the application meets the requirements before deployment. Both environment have their separate deployment of frontend, backend, and database. The frontend is deployed to an Azure App Service, the backend is deployed to an Azure App Service, and the database is deployed to an Azure Database for PostgreSQL. These resource also deploy with a Linux plan, which is a virtual machine that runs the operating system and the application. Both deployment are automated through Github actions through workflows where runner jobs are performed accordingly. 
@@ -270,16 +273,107 @@ Estimated Total Cost per environment (Production or UAT) is €38-45 per month, 
 1. Disaster recovery plan: Implement a disaster recovery and incident response plan that outlines procedures to restore services and safeguard data during outages or failures.
 
 
+## **SOFTWARE MODELING**
+
+# Data Flow Diagram
+
+## Actors
+- **User**: Interacts with the system to create, delete, or edit accounts.
+
+## Processes
+- **Create Account Process**: Manages the creation, deletion, and editing of accounts.
+
+## Flow of Data
+1. **User**: Initiates the action (Create Account, Delete Account, Edit Account).
+    - Sends the request to the **Account Management System**.
+    - Receives a **Success/Failure** response from the system.
+  
+2. **Account Management System**: 
+    - Handles user requests for account management.
+    - Sends **Account Data** to the **Database**.
+    - Processes include:
+        - **Enter Account Name & Currency** for creating an account.
+        - **Select Account** for managing an existing account.
+        - **Select Account & New Value** to edit an account.
+    
+3. **Database**:
+    - Stores and processes account data.
+    - Provides feedback on account actions such as:
+        - **Account Created**
+        - **Account Deleted**
+        - **Account Edited**
+  
+### data flow diagram
+<img width="1063" alt="Screenshot 2024-10-14 at 21 51 43" src="https://github.com/user-attachments/assets/b668ec56-3291-4ac7-a35a-5aa58e6b3be8">
+
+### relationship 
+<img width="474" alt="Screenshot 2024-10-14 at 21 58 39" src="https://github.com/user-attachments/assets/c7bf9d5e-2862-4a2e-a7d3-ba44936c7633">
+
+### use case
+<img width="1104" alt="Screenshot 2024-10-14 at 22 01 13" src="https://github.com/user-attachments/assets/99b03441-3525-407b-bc9a-440807675496">
 
 
+## **SQA**
 
+### Testing Approach
 
+Our approach to testing the IE Bank Account Management System involves multiple layers to ensure coverage:
 
+- **Unit Testing**: We use `pytest` to test individual components in isolation, particularly focusing on the `Account` model.
+- **Functional Testing**: Automated tests are employed to validate the correct behavior of API endpoints and their responses.
+- **Integration Testing**: We test the interactions between different components, such as the API and the database, to ensure smooth communication.
+- **User Acceptance Testing (UAT)**: Real users will interact with the system in a production-like environment to verify usability and functionality.
 
+Key testing activities include:
 
+- Developing and maintaining automated test suites.
+- Running continuous integration tests on each code push.
+- Regularly conducting manual testing sessions.
+- Periodically performing security and performance testing.
 
+We leverage the following tools for testing:
 
+- `pytest` for unit and functional tests.
+- GitHub Actions for continuous integration and automated test execution.
+- Bruno for API testing and documentation.
 
+## Tests to be Performed
+
+Our test suite is divided into the following categories:
+
+- **Unit Tests**:
+  - `test_create_account`: Confirms that the `Account` model is instantiated correctly.
+
+- **Functional Tests**:
+  - Basic endpoint tests (root and `/skull`).
+  - Account management tests (GET, POST, PUT, DELETE operations).
+  - Error handling tests (404 and 500 errors).
+
+## Detailed Test Explanations
+
+- **Functional Testing**: We implement a comprehensive set of automated tests to ensure core functionality is working as expected:
+  - **Basic Endpoint Tests**: Validate that the root (`/`) and `/skull` endpoints return the correct status codes and content.
+  - **Account Management Tests**:
+    - `GET /accounts`: Ensures the endpoint returns a `200 OK` status.
+    - `POST /accounts`: Verifies that creating an account with valid data returns a `200 OK` status and the correct account details.
+    - `GET /accounts/:id`: Tests that retrieving a specific account works properly.
+    - `PUT /accounts/:id`: Verifies account update functionality.
+    - `DELETE /accounts/:id`: Confirms that accounts can be deleted and are removed from the list.
+  - **Error Handling Tests**:
+    - Test for `404` errors on non-existent paths.
+    - Verify `500` errors when performing operations on non-existent accounts.
+    - Check for `500` errors when creating accounts with missing required fields.
+
+- **Unit Testing**: These tests ensure the proper functionality of individual components, focusing on the `Account` model:
+  - `test_create_account` checks that:
+    - All fields (`name`, `currency`, `country`) are initialized.
+    - An `account_number` is generated.
+    - The initial balance is set to zero.
+    - The status defaults to "Active".
+
+- **User Acceptance Testing (UAT)**: 
+  - In this phase, real users will interact with the application in an environment that mimics production.
+  - Users will perform actions such as creating accounts and conducting transactions.
 
 
 
