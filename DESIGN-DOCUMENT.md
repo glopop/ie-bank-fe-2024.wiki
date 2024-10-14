@@ -53,4 +53,229 @@ Additionally (taking into account it must be done by October 14 2024)
 * The budget may affect the amount of work that the infrastructure can handle
 * The system must comply with banking industry regulations and security standards, including data privacy laws of customer data
 
+## **GENERAL SYSTEM DESCRIPTION**
+### **CONTEXT**
+
+1.1 SYSTEM CONTEXT
+The IE Bank Account Management System allows users to manage their bank accounts through a web interface, using a Model-View-Controller architecture. It is made of a frontend, backend (IE Bank API), and a database (IE Bank Database - Azure Database for PostgreSQL).
+
+The IE Bank Website is what allows users to access and interact with the web application. The backend is the controller, which handles all the requests from the front end. When the bank user takes an action which will then make an http request, the backend will call the API and perform the action in the database. In there, the data is stored for the sustem and the structure of the data, and updated by the backend to perform the proper request. This works together to make the web application work, through actions taken, updated models and updates views to reflect the changes.
+
+1.2 INFRASTRUCTURE ARCHITECTURE DESIGN 
+
+
+1.3 ENVIRONMENT DESIGN
+
+The app will be deployed to both development and UAT (user acceptance testing). The application is deployed to the development environment if the code is pushed on any branch, where we build the project first, and then run tests to ensure that the code is working. The project is deployed to the UAT environment when a pull request is made to merge into main, where we also build the project and run tests to ensure that the code is working. The UAT is used for end-user testing to ensure that the application meets the requirements before deployment. Both environment have their separate deployment of frontend, backend, and database. The frontend is deployed to an Azure App Service, the backend is deployed to an Azure App Service, and the database is deployed to an Azure Database for PostgreSQL. These resource also deploy with a Linux plan, which is a virtual machine that runs the operating system and the application. Both deployment are automated through Github actions through workflows where runner jobs are performed accordingly. 
+
+
+1.4 RELEASE
+
+The DEV is to be deployed first, preferably in the infra-be-fe sequence, followed by the UAT in the same order. The difference between the branches is that the DEV is deployed when a code is pushed to any branch, where the UAT is deployed when a pull request is made and merged into main branch. However the UAT is used for testing prior to production deployment. 
+
+
+## **FUNCTIONAL REQUIREMENTS** 
+
+**1. Home Page**
+The home page should have links to the other pages and welcomes the user, allowing them to view their accounts.
+
+**2. Create Account**
+Users can open the web app and click on the "Create Account" button followed by a) Name b) Currency c) Country 
+Source of Input: Manual data entry (name, currency, and country).
+Validation: Name must be non-empty, valid currency, and country selected from a predefined list.
+Output: Account created with confirmation and account number displayed.
+Processing: Validate input fields, create account in the backend, store details in the database.
+
+**3. All Account**
+Frontend can retrieve a list of all accounts, account details such as account number, status, country
+Source of Input: Internal system data (retrieved from the backend).
+Validation: User must be authenticated to view accounts.
+Output: List of all user accounts displayed in a table format.
+
+**4. Account by ID **
+Users can retrieve the details of account using the account number
+Source of Input: Manual data entry (account number).
+Validation: Check if the account exists and the user has permission to access it.
+Output: Account details displayed or an error message if invalid.
+
+
+**5. Currency Field Management**
+Users can view which currencies each account supports on the webpage.
+Source of input: System data backend
+Validation: Check currency is valid
+Output: System data from backend
+
+**6. View Account Balance**
+The system display the current balance of the user's bank account
+Source of Input: Internal system data (retrieved from the backend).
+Validation: Ensure the user is logged in and owns the account.
+Output: Display current balance of the selected account.
+
+**7. Account Status**
+The user can check if their account is active or not
+Source of Input: Internal system data (retrieved from the backend).
+Validation: Ensure the user is authorized to view account status.
+Output: Display account status (active/inactive).
+
+**8. Delete**
+The user can delete their account through their ID
+Source of Input: Manual data entry (account ID).
+Validation: Verify the account exists and that the user has permission to delete it.
+Output: Account deletion confirmation or error message
+
+**9. Name Change**
+The user can update their account name
+Source of Input: Manual data entry (new account name).
+Validation: Ensure the new name is valid (non-empty).
+Output: Success message or error message if validation fails.
+
+**10. Backend Output**
+When a get method is sent to the API it should respond with a JSON file listing all accounts and their details.
+Source of Input: Internal system request.
+Validation: Ensure API authentication.
+Output: JSON response with all account details.
+
+**11. Backend Unit Testing**
+The backend functions should be tested independently
+Source of Input: Automated testing scripts.
+Validation: Ensure all backend methods return expected outputs for given inputs.
+Output: Pass/fail status for each unit test.
+
+**12. Functional Testing Backend**
+The API routes should be tested to ensure that they are working
+Source of Input: Automated testing scripts.
+Validation: API routes must return the correct status and data.
+Output: Pass/fail status for each route test
+
+**13. Frontend Output**
+The web app should be populated with the added bank accounts in real time
+Source of Input: REST API events from the backend.
+Validation: Ensure data matches the latest account state in the database.
+Output: Real-time updates displayed on the user interface.
+
+**14. Infrastructure Output**
+The database should be able to store the account details, and the details should be retrieved
+Source of Input: Backend API calls.
+Validation: Ensure data integrity and availability.
+Output: Data stored and retrieved from the database.
+
+**15. Branch Security**
+The main branch should have a branch protection rule that requires a pull request to merge into main
+Source of Input: GitHub branch protection settings.
+Validation: Pull requests must be reviewed and approved before merging.
+Output: Only approved changes can be merged
+
+**16. Automated Build and Testing BE **
+Backend tested when it is built before we deploy to any environment
+Source of Input: CI/CD pipeline triggers (e.g., code push).
+Validation: All backend tests must pass before deployment.
+Output: Pass/fail status for backend builds
+
+**17. Automated Build and Testing FE **
+Frontend tested when it is built before we deploy to any environment
+Source of Input: CI/CD  
+Validation: All frontend tests must pass before deployment.
+Output: Pass/fail status for frontend builds
+
+**18. Web Service Automation**
+The resources in Azure should be provisioned when the project is deployed using the infrastructure as code files inside the infra
+
+**19. DEV **
+The development environment should be deployed automatically when code is pushed to any branch.
+
+**20. UAT **
+The UAT environment should be deployed automatically when a pull request is made to merge into main.
+
+
+
+
+
+
+
+
+Requirements Traceability Matrix (RTM)
+Purpose: This matrix will track each of the functional requirements against its corresponding implementation in the system, ensuring that all business needs are met and that testing covers each feature.
+Columns:
+Requirement ID (e.g., FR1, FR2…)
+Description of Requirement
+Source (e.g., business stakeholder)
+Test Cases
+Status (e.g., Implemented, Tested, Pending)
+This RTM will be updated as the development process progresses to ensure traceability throughout the lifecycle of the project.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Users can delete an existing account by its unique ID.
+Outputs for frontend
+
+Newly created accounts should immediately appear on the webpage.
+Account edits should be reflected on the webpage in real-time.
+Outputs for backend
+
+When a GET method is sent to the API (e.g., via Postman), it should respond with a JSON file listing all accounts and their details.
+Outputs for database
+
+The database should be able to store the account details, and the details should be able to be retrieved.
+Unit testing on backend
+
+The backend functions should be tested independently using pytest.
+Functional testing on backend
+
+The API routes should be tested to ensure that they are working as expected using pytest.
+Automated building and testing for backend runs before deployment
+
+The backend should be tested everytime it is built before we deploy to any environment, if the tests fail we should not deploy to the environment.
+Automated building for frontend runs before deployment
+
+The frontend should be tested to ensure it build properly and that there are no errors, if not built properly we should not deploy to the environment.
+Automated provisioning of resources in Azure
+
+The resources in Azure should be provisioned automatically when the project is deployed using the infrastructure as code (IaC) files inside the infrastructure repository.
+Automatic Deployment to Development Environment
+
+The development environment should be deployed automatically when code is pushed to any branch.
+Automatic Deployment to UAT Environment
+
+The UAT environment should be deployed automatically when a pull request is made to merge into main.
+Branch protection
+
+The main branch should have a branch protection rule that requires a pull request to merge into main.
+
+
+
+
+
+
+
+
+
 
