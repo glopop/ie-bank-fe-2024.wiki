@@ -92,7 +92,7 @@ Source of Input: Internal system data (retrieved from the backend).
 Validation: User must be authenticated to view accounts.
 Output: List of all user accounts displayed in a table format.
 
-**4. Account by ID **
+**4. Account by ID**
 Users can retrieve the details of account using the account number
 Source of Input: Manual data entry (account number).
 Validation: Check if the account exists and the user has permission to access it.
@@ -165,13 +165,13 @@ Source of Input: GitHub branch protection settings.
 Validation: Pull requests must be reviewed and approved before merging.
 Output: Only approved changes can be merged
 
-**16. Automated Build and Testing BE **
+**16. Automated Build and Testing BE**
 Backend tested when it is built before we deploy to any environment
 Source of Input: CI/CD pipeline triggers (e.g., code push).
 Validation: All backend tests must pass before deployment.
 Output: Pass/fail status for backend builds
 
-**17. Automated Build and Testing FE **
+**17. Automated Build and Testing FE**
 Frontend tested when it is built before we deploy to any environment
 Source of Input: CI/CD  
 Validation: All frontend tests must pass before deployment.
@@ -179,17 +179,21 @@ Output: Pass/fail status for frontend builds
 
 **18. Web Service Automation**
 The resources in Azure should be provisioned when the project is deployed using the infrastructure as code files inside the infra
+Source of Input: Infrastructure-as-code files.
+Validation: Verify resources are deployed according to configuration.
+Output: Provisioned resources
 
-**19. DEV **
+**19. DEV**
 The development environment should be deployed automatically when code is pushed to any branch.
+Source of Input: CI/CD pipeline triggers.
+Validation: Check if code push initiates the deployment.
+Output: Development environment is up-to-date
 
-**20. UAT **
+**20. UAT**
 The UAT environment should be deployed automatically when a pull request is made to merge into main.
-
-
-
-
-
+ource of Input: CI/CD pipeline triggers.
+Validation: Ensure successful deployment to UAT environment.
+Output: UAT environment is updated with the latest code
 
 
 
@@ -201,7 +205,6 @@ Description of Requirement
 Source (e.g., business stakeholder)
 Test Cases
 Status (e.g., Implemented, Tested, Pending)
-This RTM will be updated as the development process progresses to ensure traceability throughout the lifecycle of the project.
 
 
 
@@ -231,44 +234,6 @@ This RTM will be updated as the development process progresses to ensure traceab
 
 
 
-
-
-
-Users can delete an existing account by its unique ID.
-Outputs for frontend
-
-Newly created accounts should immediately appear on the webpage.
-Account edits should be reflected on the webpage in real-time.
-Outputs for backend
-
-When a GET method is sent to the API (e.g., via Postman), it should respond with a JSON file listing all accounts and their details.
-Outputs for database
-
-The database should be able to store the account details, and the details should be able to be retrieved.
-Unit testing on backend
-
-The backend functions should be tested independently using pytest.
-Functional testing on backend
-
-The API routes should be tested to ensure that they are working as expected using pytest.
-Automated building and testing for backend runs before deployment
-
-The backend should be tested everytime it is built before we deploy to any environment, if the tests fail we should not deploy to the environment.
-Automated building for frontend runs before deployment
-
-The frontend should be tested to ensure it build properly and that there are no errors, if not built properly we should not deploy to the environment.
-Automated provisioning of resources in Azure
-
-The resources in Azure should be provisioned automatically when the project is deployed using the infrastructure as code (IaC) files inside the infrastructure repository.
-Automatic Deployment to Development Environment
-
-The development environment should be deployed automatically when code is pushed to any branch.
-Automatic Deployment to UAT Environment
-
-The UAT environment should be deployed automatically when a pull request is made to merge into main.
-Branch protection
-
-The main branch should have a branch protection rule that requires a pull request to merge into main.
 
 
 
