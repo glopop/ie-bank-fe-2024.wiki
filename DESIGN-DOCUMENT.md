@@ -35,5 +35,22 @@ We are in the position to assume the proper functionement, development and acces
 
 It is important to note that we assume the team has enough funds and appropriate subscription to maintain this project.
 
+### **CONSTRAINTS**
+1.2 BASICS
+
+* The front end must be done through Vue.js
+* The back end must be done through Flask
+* The test database is SQLite
+* The production database is PostgreSQL
+* Github and Git must be used to store the code and deploy
+
+The hardware used and the UAT environment include:
+* Azure PostgreSQL Flexible server: Burstable, Standard_B1ms (1 vCore, 2 GiB memory, 640 max iops)
+* Azure App Service Plan for Linux: Basic Service Plan, B1 (1 vCore, 1.75 GiB memory)
+
+Additionally (taking into account it must be done by October 14 2024)
+* The project has to be budget friendly
+* The budget may affect the amount of work that the infrastructure can handle
+* The system must comply with banking industry regulations and security standards, including data privacy laws of customer data
 
 
