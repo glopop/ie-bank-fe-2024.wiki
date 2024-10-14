@@ -208,26 +208,26 @@ Status (e.g., Implemented, Tested, Pending)
 
 | **Req. ID** | **Requirement**                | **Source**              | **Test Case**                                              | **Status**  |
 |-------------|---------------------------------|-------------------------|------------------------------------------------------------|-------------|
-| FR1         | Home Page                      | Business Stakeholder     | Home page loads with links and welcome message              | Pending     |
-| FR2         | Create Account                 | Business Stakeholder     | User can create account with name, currency, country         | Pending     |
-| FR3         | All Accounts                   | Business Stakeholder     | All user accounts are listed with details                   | Pending     |
-| FR4         | Account by ID                  | Business Stakeholder     | User can retrieve account details by account number          | Pending     |
-| FR5         | Currency Field Management       | Business Stakeholder     | User can view supported currencies for accounts              | Pending     |
-| FR6         | View Account Balance            | Business Stakeholder     | Account balance is displayed correctly                      | Pending     |
-| FR7         | Account Status                 | Business Stakeholder     | Account status (active/inactive) is displayed                | Pending     |
-| FR8         | Delete Account                 | Business Stakeholder     | User can delete account using account ID                    | Pending     |
-| FR9         | Name Change                    | Business Stakeholder     | User can update account name                                | Pending     |
+| FR1         | Home Page                      | Business      | Home page loads with links and welcome message              | Pending     |
+| FR2         | Create Account                 | Business     | User can create account with name, currency, country         | Pending     |
+| FR3         | All Accounts                   | Business     | All user accounts are listed with details                   | Pending     |
+| FR4         | Account by ID                  | Business     | User can retrieve account details by account number          | Pending     |
+| FR5         | Currency Field Management       | Business     | User can view supported currencies for accounts              | Pending     |
+| FR6         | View Account Balance            | Business     | Account balance is displayed correctly                      | Pending     |
+| FR7         | Account Status                 | Business     | Account status (active/inactive) is displayed                | Pending     |
+| FR8         | Delete Account                 | Business     | User can delete account using account ID                    | Pending     |
+| FR9         | Name Change                    | Business     | User can update account name                                | Pending     |
 | FR10        | Backend Output                 | API Development Team     | JSON response contains all account details                  | Pending     |
 | FR11        | Backend Unit Testing           | API Development Team     | Backend functions are tested independently                  | Pending     |
 | FR12        | Functional Testing Backend      | API Development Team     | API routes are tested and functional                        | Pending     |
-| FR13        | Frontend Output                | Business Stakeholder     | Frontend shows real-time updates of accounts                | Pending     |
-| FR14        | Infrastructure Output          | Database Team            | Account details are stored and retrieved successfully        | Pending     |
-| FR15        | Branch Security                | DevOps Team              | Main branch has protection rules enforced                   | Pending     |
-| FR16        | Automated Build and Testing (BE)| DevOps Team              | Backend is automatically tested during build                | Pending     |
-| FR17        | Automated Build and Testing (FE)| DevOps Team              | Frontend is automatically tested during build               | Pending     |
+| FR13        | Frontend Output                | Business     | Frontend shows real-time updates                | Pending     |
+| FR14        | Infrastructure Output          | Database Team            | Account details are stored and retrieved        | Pending     |
+| FR15        | Branch Security                | DevOps Team              | Main branch has protection rules                   | Pending     |
+| FR16        | Automated Build and Testing (BE)| DevOps Team              | Backend is tested during build                | Pending     |
+| FR17        | Automated Build and Testing (FE)| DevOps Team              | Frontend is tested during build               | Pending     |
 | FR18        | Web Service Automation (Azure)  | DevOps Team              | Azure resources are provisioned using IaC                   | Pending     |
-| FR19        | DEV Environment Deployment      | DevOps Team              | Development environment is deployed automatically           | Pending     |
-| FR20        | UAT Environment Deployment      | DevOps Team              | UAT environment is deployed automatically                   | Pending     |
+| FR19        | DEV Environment Deployment      | DevOps Team              | Development environment is deployed           | Pending     |
+| FR20        | UAT Environment Deployment      | DevOps Team              | UAT environment is deployed                   | Pending     |
 
 
 
